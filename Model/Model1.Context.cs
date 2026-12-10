@@ -27,5 +27,6 @@ namespace uwu_auth.Model
     
         public virtual DbSet<Role> Role { get; set; }
         public virtual DbSet<User> User { get; set; }
+        public virtual DbSet<UserActivityLog> UserActivityLog { get; set; }
     }
 }

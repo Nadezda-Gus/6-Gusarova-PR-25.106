@@ -4,11 +4,12 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="4ad875ca42124f1c83513810339f5b22" Name="Diagram1">
-        <EntityTypeShape EntityType="MiningMetallurgicalPlantModel.Role" Width="1.5" PointX="0.75" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="MiningMetallurgicalPlantModel.User" Width="1.5" PointX="3" PointY="0.875" IsExpanded="true" />
-        <AssociationConnector Association="MiningMetallurgicalPlantModel.FK_User_Role" ManuallyRouted="false" />
-      </Diagram>
+      <Diagram DiagramId="9cd74471025048359fd6b857fdc51d0b" Name="Diagram1">
+        <EntityTypeShape EntityType="MiningMetallurgicalPlantModel.Role" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiningMetallurgicalPlantModel.User" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiningMetallurgicalPlantModel.UserActivityLog" Width="1.5" PointX="5.125" PointY="0.75" />
+        <AssociationConnector Association="MiningMetallurgicalPlantModel.FK_UserActivityLog_User" />
+        </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>

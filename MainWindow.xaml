@@ -1,29 +1,90 @@
 ﻿<Window x:Class="uwu_auth.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="MainWindow" Height="500" Width="800">
+        Title="Авторизация" Height="620" Width="800"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize">
+
     <Grid>
-        <TextBox x:Name="LoginTextBox" HorizontalAlignment="Left" Margin="215,47,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="197" Height="39"/>
-        <PasswordBox x:Name="PasswordInput" HorizontalAlignment="Left" Margin="215,126,0,0" VerticalAlignment="Top" Width="197" Height="37"/>
+        <!-- Основная форма по центру -->
+        <StackPanel VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Width="350">
 
-        <Label Content="Пароль" HorizontalAlignment="Left" Height="38" Margin="98,126,0,0" VerticalAlignment="Top" Width="83" FontSize="18"/>
-        <Label Content="Логин" HorizontalAlignment="Left" Height="39" Margin="98,47,0,0" VerticalAlignment="Top" Width="83" FontSize="18"/>
+            <TextBlock Text="Авторизация" FontSize="24" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,30"/>
 
-        <Button Content="Войти" HorizontalAlignment="Left" Height="25" Margin="286,225,0,0" VerticalAlignment="Top" Width="126" Click="LoginButton_Click" x:Name="LoginButton"/>
-        <Button Content="Регистрация" HorizontalAlignment="Left" Height="25" Margin="98,225,0,0" VerticalAlignment="Top" Width="126" Click="Button_Click"/>
+            <TextBlock Text="Логин" FontSize="16" Margin="0,0,0,5"/>
+            <TextBox x:Name="LoginTextBox" Height="35" FontSize="14"
+                     VerticalContentAlignment="Center" Margin="0,0,0,15"/>
 
-        <StackPanel x:Name="CaptchaPanel" Visibility="Collapsed" HorizontalAlignment="Left" Margin="98,270,0,0" VerticalAlignment="Top" Width="314">
-            <Label Content="Введите код с картинки:" FontSize="14"/>
+            <TextBlock Text="Пароль" FontSize="16" Margin="0,0,0,5"/>
 
-            <TextBlock x:Name="CaptchaTextBlock" FontSize="24" FontWeight="Bold" FontFamily="Consolas" 
-               HorizontalAlignment="Center" Margin="0,5,0,5" Foreground="DarkBlue" Background="LightGray" Padding="10"/>
+            <Grid>
+                <PasswordBox x:Name="PasswordInput" Height="35" FontSize="14"
+                             VerticalContentAlignment="Center"/>
 
-            <TextBox x:Name="CaptchaTextBox" Width="200" Height="30" HorizontalAlignment="Center"/>
+                <!-- дублирующее поле, показывается при включённой галочке -->
+                <TextBox x:Name="PasswordRevealed" Height="35" FontSize="14"
+                         VerticalContentAlignment="Center"
+                         Visibility="Collapsed"/>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-                <Button Content="Подтвердить" Width="100" Height="25" Margin="0,0,10,0" Click="VerifyCaptcha_Click"/>
-                <Button Content="Обновить" Width="100" Height="25" Click="RefreshCaptcha_Click"/>
+                <CheckBox x:Name="ShowPasswordCheckBox" Content="Показать пароль"
+                          VerticalAlignment="Center" HorizontalAlignment="Right"
+                          Margin="0,0,10,0" Checked="ShowPassword_Changed"
+                          Unchecked="ShowPassword_Changed"/>
+            </Grid>
+
+            <!-- Кнопки регистрации и входа -->
+            <Grid Margin="0,25,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Content="Регистрация" Grid.Column="0" Height="35"
+                        Click="Button_Click"/>
+                <Button Content="Войти" Grid.Column="2" Height="35"
+                        Click="LoginButton_Click"/>
+            </Grid>
+
+            <!-- Капча: по умолчанию скрыта -->
+            <StackPanel x:Name="CaptchaPanel" Visibility="Collapsed" Margin="0,30,0,0">
+                <TextBlock x:Name="AttemptsTextBlock"
+                           Text="Попытки ввода капчи: 0/3"
+                           Foreground="Red" FontWeight="Bold"
+                           HorizontalAlignment="Center" Margin="0,0,0,5"/>
+
+                <TextBlock x:Name="BlockTimerTextBlock"
+                           Text="Блокировка: 0 сек."
+                           Foreground="DarkRed" FontWeight="Bold"
+                           HorizontalAlignment="Center" Margin="0,0,0,5"
+                           Visibility="Collapsed"/>
+
+                <TextBlock Text="Введите код с картинки:" FontSize="14"
+                           HorizontalAlignment="Center" Margin="0,0,0,5"/>
+
+                <TextBlock x:Name="CaptchaTextBlock"
+                           FontSize="24" FontWeight="Bold" FontFamily="Consolas"
+                           HorizontalAlignment="Center" Foreground="DarkBlue"
+                           Background="LightGray" Padding="10"
+                           Margin="0,0,0,10"/>
+
+                <TextBox x:Name="CaptchaTextBox" Width="200" Height="30"
+                         HorizontalAlignment="Center" Margin="0,0,0,10"
+                         VerticalContentAlignment="Center"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="VerifyCaptchaButton" Content="Подтвердить"
+                            Width="100" Height="25" Margin="0,0,10,0"
+                            Click="VerifyCaptcha_Click"/>
+                    <Button x:Name="RefreshCaptchaButton" Content="Обновить"
+                            Width="100" Height="25" 
+                            Click="RefreshCaptcha_Click"/>
+                </StackPanel>
             </StackPanel>
+
         </StackPanel>
     </Grid>
+
 </Window>
